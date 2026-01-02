@@ -1,8 +1,16 @@
 # ghosttyd
 
-Web terminal server using [ghostty-web](https://github.com/coder/ghostty-web) with optional WireGuard tunnel.
+**Share your terminal over the web with a public URL in one command.**
 
-Like [ttyd](https://github.com/tsl0922/ttyd), but with Ghostty's terminal emulation.
+```bash
+$ ghosttyd
+Terminal server running on http://localhost:37081
+Tunnel ready: https://hh-bluefin.sharing.io
+```
+
+Anyone with the link gets a live terminal session in their browser. Uses [ghostty-web](https://github.com/coder/ghostty-web) for GPU-accelerated terminal rendering and WireGuard for secure tunneling.
+
+Like [ttyd](https://github.com/tsl0922/ttyd) meets [ngrok](https://ngrok.com), but simpler.
 
 ## Usage
 

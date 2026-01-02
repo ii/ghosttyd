@@ -18,8 +18,16 @@ var version = "dev"
 func main() {
 	app := &cli.App{
 		Name:      "ghosttyd",
-		Usage:     "Web terminal using ghostty-web with optional WireGuard tunnel",
-		ArgsUsage: "<command> [args...]",
+		Usage:     "Share your terminal over the web with a public URL",
+		ArgsUsage: "[command] [args...]",
+		Description: `Runs a command in a PTY and exposes it via a web terminal at a public URL.
+Anyone with the link gets a live terminal session in their browser.
+
+Examples:
+  ghosttyd              # Share your shell at https://user-host.sharing.io
+  ghosttyd htop         # Share htop (read-only by default makes sense here)
+  ghosttyd -n demo bash # Custom URL: https://demo.sharing.io
+  ghosttyd -l vim       # Local only: http://localhost:PORT`,
 		Version:   version,
 		Flags: []cli.Flag{
 			&cli.IntFlag{
