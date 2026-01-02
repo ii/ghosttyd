@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ghosttyd</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #1e1e1e;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    #terminal {
+      flex: 1;
+      width: 100%;
+      height: 100vh;
+    }
+    #terminal canvas { display: block; }
+  </style>
+</head>
+<body>
+  <div id="terminal"></div>
+  <script type="module">
+    import { init, Terminal, FitAddon } from '/dist/ghostty-web.js';
+
+    async function main() {
+      await init();
+
+      const term = new Terminal({
+        cursorBlink: true,
+        fontSize: 14,
+        fontFamily: 'Monaco, Menlo, "Courier New", monospace',
+        theme: {
+          background: '#1e1e1e',
+          foreground: '#d4d4d4',
+        },
+        scrollback: 10000,
+      });
+
+      const fitAddon = new FitAddon();
+      term.loadAddon(fitAddon);
+      term.open(document.getElementById('terminal'));
+      fitAddon.fit();
+
+      const protocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+      const ws = new WebSocket(`${protocol}//${location.host}/ws?cols=${term.cols}&rows=${term.rows}`);
+
+      ws.onmessage = (e) => term.write(e.data);
+      ws.onclose = () => term.write('\r\n[Disconnected]\r\n');
+      ws.onerror = (e) => console.error('WebSocket error:', e);
+
+      term.onData((data) => {
+        if (ws.readyState === WebSocket.OPEN) {
+          ws.send(data);
+        }
+      });
+
+      term.onResize(({cols, rows}) => {
+        if (ws.readyState === WebSocket.OPEN) {
+          ws.send(JSON.stringify({type: 'resize', cols, rows}));
+        }
+      });
+
+      window.addEventListener('resize', () => fitAddon.fit());
+    }
+
+    main().catch(console.error);
+  </script>
+</body>
+</html>

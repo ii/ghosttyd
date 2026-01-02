@@ -1,0 +1,5 @@
+# ghostty-web assets go here
+# Build with: cd /tmp/ghostty-web && bun install && bun run build
+# Then copy:
+#   dist/ghostty-web.js -> assets/ghostty-web.js
+#   ghostty-vt.wasm -> assets/ghostty-vt.wasm
